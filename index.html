@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockSaathi - Inventory Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">📦 StockSaathi</div>
+    <p class="side-label">INVENTORY MANAGER</p>
+    <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav-btn" data-page="products">▤ Products</button>
+    <button class="nav-btn" data-page="sales">＋ Record Sale</button>
+    <div class="side-footer">A simple way to manage your shop inventory.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STOCKSAATHI / BUSINESS</p>
+        <h1 id="pageHeading">Dashboard</h1>
+      </div>
+      <div class="top-right"><span id="currentDate"></span><span class="avatar">SS</span></div>
+    </header>
+
+    <section id="dashboardPage" class="page">
+      <div class="welcome">
+        <div>
+          <h2>Good to see you!</h2>
+          <p>Here is what's happening in your store today.</p>
+        </div>
+        <button class="btn primary" id="dashboardAddBtn">＋ Add product</button>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card"><span>Total products</span><strong id="totalProducts">0</strong><small>Different
+            products</small></article>
+        <article class="stat-card"><span>Units in stock</span><strong id="totalUnits">0</strong><small>All available
+            units</small></article>
+        <article class="stat-card"><span>Low stock alerts</span><strong id="lowStock">0</strong><small>5 units or
+            fewer</small></article>
+        <article class="stat-card"><span>Total sales</span><strong id="totalSales">₹0</strong><small>Recorded sales
+            value</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="card">
+          <div class="card-heading">
+            <h3>Stock alerts</h3><span class="tag">Attention</span>
+          </div>
+          <div id="alertList" class="empty">No alerts. Your stock looks good.</div>
+        </article>
+        <article class="card">
+          <div class="card-heading">
+            <h3>Recently added</h3><button class="link-btn" data-open-page="products">View products</button>
+          </div>
+          <div id="recentList" class="empty">No products added yet.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="productsPage" class="page hidden">
+      <div class="welcome">
+        <div>
+          <h2>Products</h2>
+          <p>Add, search and manage your inventory.</p>
+        </div><button class="btn primary" id="addProductBtn">＋ Add product</button>
+      </div>
+      <article class="card">
+        <div class="card-heading">
+          <h3>All products</h3><input id="searchInput" class="search" type="search" placeholder="Search products...">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+        <p id="emptyProducts" class="empty">No products yet. Click “Add product” to get started.</p>
+      </article>
+    </section>
+
+    <section id="salesPage" class="page hidden">
+      <div class="welcome">
+        <div>
+          <h2>Record a sale</h2>
+          <p>Choose a product and quantity to update your stock.</p>
+        </div>
+      </div>
+      <article class="card form-card">
+        <form id="saleForm">
+          <label>Product<select id="saleProduct" required>
+              <option value="">Select a product</option>
+            </select></label>
+          <label>Quantity sold<input id="saleQuantity" type="number" min="1" step="1" required
+              placeholder="Enter quantity"></label>
+          <button class="btn primary" type="submit">Save sale</button>
+          <p id="saleFeedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </article>
+      <article class="card">
+        <div class="card-heading">
+          <h3>Sales history</h3>
+        </div>
+        <div id="salesHistory" class="empty">No sales recorded yet.</div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="productDialog">
+    <form id="productForm">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">INVENTORY</p>
+          <h2>Add new product</h2>
+        </div><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button>
+      </div>
+      <label>Product name<input id="productName" maxlength="60" required placeholder="e.g. Basmati Rice"></label>
+      <label>Category<input id="productCategory" maxlength="40" required placeholder="e.g. Grocery"></label>
+      <div class="two-columns">
+        <label>Price (₹)<input id="productPrice" type="number" min="0.01" step="0.01" required
+            placeholder="100"></label>
+        <label>Quantity<input id="productQuantity" type="number" min="0" step="1" required placeholder="25"></label>
+      </div>
+      <label>Expiry date <span class="optional">(optional)</span><input id="productExpiry" type="date"></label>
+      <div class="dialog-actions"><button type="button" class="btn light" id="cancelDialog">Cancel</button><button
+          type="submit" class="btn primary">Save product</button></div>
+      <p id="productFeedback" class="feedback" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
